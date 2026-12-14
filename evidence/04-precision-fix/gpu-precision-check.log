@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/werunow/projects/lab3/lab3-dev/.venv/bin/python
+cachedir: .pytest_cache
+torch=2.5.1+cu124, triton=3.1.0, backend=NVIDIA GeForce RTX 3060 Ti
+rootdir: /tmp/tmp.8BB4orPyOr
+plugins: cov-6.0.0
+collecting ... collected 34 items
+
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-zeros] PASSED [  2%]
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-large] PASSED [  5%]
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-random] PASSED [  8%]
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-zeros] PASSED [ 11%]
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-large] PASSED [ 14%]
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-random] PASSED [ 17%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-zeros] PASSED [ 20%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-large] PASSED [ 23%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-random] PASSED [ 26%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-zeros] PASSED [ 29%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-large] PASSED [ 32%]
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-random] PASSED [ 35%]
+tests/test_layernorm.py::test_layernorm_triton_noncontiguous_input PASSED [ 38%]
+tests/test_layernorm.py::test_layernorm_triton_rejects_bad_shape PASSED  [ 41%]
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-zeros] PASSED     [ 44%]
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-large] PASSED     [ 47%]
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-random] PASSED    [ 50%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-zeros] PASSED       [ 52%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-large] PASSED       [ 55%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-random] PASSED      [ 58%]
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-zeros] PASSED        [ 61%]
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-large] PASSED        [ 64%]
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-random] PASSED       [ 67%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-zeros] PASSED        [ 70%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-large] PASSED        [ 73%]
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-random] PASSED       [ 76%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-zeros] PASSED [ 79%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] FAILED [ 82%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-random] PASSED [ 85%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-zeros] PASSED  [ 88%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-large] PASSED  [ 91%]
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-random] PASSED [ 94%]
+tests/test_mha.py::test_mha_triton_batch1_config_a_length PASSED         [ 97%]
+tests/test_mha.py::test_mha_triton_seq65_batch8 PASSED                   [100%]
+
+=================================== FAILURES ===================================
+_______________ test_mha_triton_matches_pytorch[A_B8_S128-large] _______________
+tests/test_mha.py:80: in test_mha_triton_matches_pytorch
+    torch.testing.assert_close(actual, expected_torch,
+E   AssertionError: Tensor-likes are not close!
+E   
+E   Mismatched elements: 1 / 524288 (0.0%)
+E   Greatest absolute difference: 0.001064300537109375 at index (4, 85, 383) (up to 0.001 allowed)
+E   Greatest relative difference: 0.19983841478824615 at index (4, 85, 383) (up to 0.01 allowed)
+=========================== short test summary info ============================
+FAILED tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] - ...
+========================= 1 failed, 33 passed in 2.33s =========================
