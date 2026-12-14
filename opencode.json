@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "oh-my-openagent@5.1.111"
+  ],
+  "model": "opencode/big-pickle",
+  "small_model": "opencode/mimo-v2.6-flash-free",
+  "share": "disabled",
+  "permission": {
+    "bash": "deny",
+    "external_directory": "deny",
+    "webfetch": "deny",
+    "websearch": "deny",
+    "interactive_bash": "deny",
+    "task": {
+      "*": "deny",
+      "test-designer": "allow",
+      "env-engineer": "allow",
+      "test-runner": "allow",
+      "coverage-auditor": "allow"
+    }
+  }
+}

@@ -15,4 +15,3 @@ tests/manifest.json
 .omo/run-continuation/
 .omo/*.bak.*
 *:Zone.Identifier*
-*:Zone.Identifier*

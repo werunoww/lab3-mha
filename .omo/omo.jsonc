@@ -1,0 +1,114 @@
+{
+  "agents": {
+    "sisyphus": {
+      "temperature": 0.1,
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "interactive_bash": "deny"
+      },
+      "prompt_append": "Для лабораторной №3 следуй только файлу contracts/orchestration.md. Делегируй последовательно четырём указанным агентам. Не запускай команды.",
+      "models": [
+        "opencode/big-pickle",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/mimo-v2.6-flash-free"
+      ]
+    },
+    "prometheus": {
+      "temperature": 0.1,
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "interactive_bash": "deny"
+      },
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "explore": {
+      "temperature": 0.1,
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "interactive_bash": "deny"
+      },
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "librarian": {
+      "temperature": 0.1,
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "interactive_bash": "deny"
+      },
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "sisyphus-junior": {
+      "temperature": 0.1,
+      "permission": {
+        "bash": "deny",
+        "edit": "deny",
+        "interactive_bash": "deny"
+      },
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "test-designer": {
+      "temperature": 0.1,
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "env-engineer": {
+      "temperature": 0.1,
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "test-runner": {
+      "temperature": 0.1,
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    },
+    "coverage-auditor": {
+      "temperature": 0.1,
+      "models": [
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/big-pickle"
+      ]
+    }
+  },
+  "[opencode]": {
+    "runtime_fallback": true,
+    "auto_update": false,
+    "disabled_mcps": [
+      "websearch",
+      "context7",
+      "grep_app"
+    ]
+  },
+  "_migrations": [
+    "2026-08-reasoning-unification"
+  ]
+}
