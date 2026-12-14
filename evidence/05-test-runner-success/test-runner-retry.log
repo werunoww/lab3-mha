@@ -1,0 +1,79 @@
+[0m
+> test-runner · mimo-v2.6-flash-free
+[0m
+[0m→ [0mRead contracts/job.json
+[0m→ [0mRead contracts/formats.md
+[0m→ [0mRead tests/manifest.json
+[0m→ [0mRead contracts/env.json
+[0m✱ [0mGlob "tools/**"
+[0m✗ [0mls -la failed
+[91m[1mError: [0mThe user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{"permission":"*","action":"allow","pattern":"*"},{"permission":"bash","action":"deny","pattern":"*"},{"permission":"*","action":"deny","pattern":"*"},{"permission":"bash","pattern":"*","action":"deny"},{"permission":"bash","pattern":"python tools/runner.py","action":"allow"}]
+[0m
+[0m$ [0mpython tools/runner.py
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-large] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-random] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-large] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_noncontiguous_input PASSED
+tests/test_layernorm.py::test_layernorm_triton_rejects_bad_shape PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_batch1_config_a_length PASSED
+tests/test_mha.py::test_mha_triton_seq65_batch8 PASSED
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+src/__init__.py            0      0      0      0   100%
+src/ops/__init__.py        0      0      0      0   100%
+src/ops/layernorm.py      36     11      2      0    71%   27-37
+src/ops/mha.py            95     45      4      0    51%   52-72, 87-121
+------------------------------------------------------------------
+TOTAL                    131     56      6      0    56%
+Coverage XML written to file coverage.xml
+
+
+============================== 34 passed in 1.69s ==============================
+exit_code = 0
+[0m
+[0m→ [0mRead contracts/run.json
+{
+  "status": "OK",
+  "exit_code": 0,
+  "commands": [
+    {
+      "command": "python -m pip install -r requirements.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest tests -vs --cov=src --cov-branch --cov-report=xml --cov-report=term-missing",
+      "exit_code": 0
+    }
+  ],
+  "log": "logs/last_run.log",
+  "xml": "coverage.xml"
+}
