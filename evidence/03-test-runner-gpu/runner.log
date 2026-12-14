@@ -1,0 +1,137 @@
+$ python -m pip install -r requirements.txt
+Requirement already satisfied: torch==2.5.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (2.5.1+cu124)
+Requirement already satisfied: triton==3.1.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (3.1.0)
+Collecting numpy==1.26.4 (from -r requirements.txt (line 3))
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 1.2 MB/s eta 0:00:00
+Collecting pytest==8.3.4 (from -r requirements.txt (line 4))
+  Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+Collecting pytest-cov==6.0.0 (from -r requirements.txt (line 5))
+  Downloading pytest_cov-6.0.0-py3-none-any.whl.metadata (27 kB)
+Collecting coverage==7.6.10 (from -r requirements.txt (line 6))
+  Downloading coverage-7.6.10-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.2 kB)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (4.2.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (4.16.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (3.7)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.4.127 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.4.127 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.4.127 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.4.5.8 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.5.8)
+Requirement already satisfied: nvidia-cufft-cu12==11.2.1.3 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (11.2.1.3)
+Requirement already satisfied: nvidia-curand-cu12==10.3.5.147 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (10.3.5.147)
+Requirement already satisfied: nvidia-cusolver-cu12==11.6.1.9 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (11.6.1.9)
+Requirement already satisfied: nvidia-cusparse-cu12==12.3.1.170 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.3.1.170)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.4.127 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.4.127 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (12.4.127)
+Requirement already satisfied: setuptools in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (78.1.0)
+Requirement already satisfied: sympy==1.13.1 in ./.venv/lib/python3.12/site-packages (from torch==2.5.1->-r requirements.txt (line 1)) (1.13.1)
+Collecting iniconfig (from pytest==8.3.4->-r requirements.txt (line 4))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging (from pytest==8.3.4->-r requirements.txt (line 4))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.3.4->-r requirements.txt (line 4))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy==1.13.1->torch==2.5.1->-r requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch==2.5.1->-r requirements.txt (line 1)) (3.0.3)
+Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 11.9 MB/s eta 0:00:00
+Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.1/343.1 kB 8.9 MB/s eta 0:00:00
+Downloading pytest_cov-6.0.0-py3-none-any.whl (22 kB)
+Downloading coverage-7.6.10-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (240 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.6/240.6 kB 9.1 MB/s eta 0:00:00
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: pluggy, packaging, numpy, iniconfig, coverage, pytest, pytest-cov
+Successfully installed coverage-7.6.10 iniconfig-2.3.1 numpy-1.26.4 packaging-26.4 pluggy-1.7.0 pytest-8.3.4 pytest-cov-6.0.0
+exit_code = 0
+$ python -m pytest tests -vs --cov=src --cov-branch --cov-report=xml --cov-report=term-missing
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /home/werunow/projects/lab3/lab3-dev/.venv/bin/python
+cachedir: .pytest_cache
+torch=2.5.1+cu124, triton=3.1.0, backend=NVIDIA GeForce RTX 3060 Ti
+rootdir: /home/werunow/projects/lab3/lab3-dev
+plugins: cov-6.0.0
+collecting ... collected 34 items
+
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-large] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[B1_S65-random] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-large] PASSED
+tests/test_layernorm.py::test_layernorm_torch_matches_nn[A_B8_S128-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_noncontiguous_input PASSED
+tests/test_layernorm.py::test_layernorm_triton_rejects_bad_shape PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] FAILED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_batch1_config_a_length PASSED
+tests/test_mha.py::test_mha_triton_seq65_batch8 PASSED
+
+=================================== FAILURES ===================================
+_______________ test_mha_triton_matches_pytorch[A_B8_S128-large] _______________
+
+shape = ('A_B8_S128', 8, 128), kind = 'large', device = 'cuda'
+tolerance = {'atol': 0.001, 'rtol': 0.01}
+
+    @pytest.mark.parametrize("kind", KINDS)
+    @pytest.mark.parametrize("shape", TRITON_SHAPES, ids=[s[0] for s in TRITON_SHAPES])
+    def test_mha_triton_matches_pytorch(shape, kind, device, tolerance):
+        """Triton против PyTorch и torch.nn на одинаковых весах."""
+        _, batch, seq = shape
+        x = make_input(batch, seq, kind, device)
+        p = make_weights(device)
+        expected_torch = mha_torch(x, p, H)
+        expected_nn = nn_forward(make_nn_reference(p, device), x)
+        actual = mha_triton(x, p, H)
+>       torch.testing.assert_close(actual, expected_torch,
+                                   rtol=tolerance["rtol"], atol=tolerance["atol"])
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 5 / 524288 (0.0%)
+E       Greatest absolute difference: 0.0025000954046845436 at index (1, 84, 145) (up to 0.001 allowed)
+E       Greatest relative difference: 1.4439311027526855 at index (5, 33, 102) (up to 0.01 allowed)
+
+tests/test_mha.py:80: AssertionError
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+src/__init__.py            0      0      0      0   100%
+src/ops/__init__.py        0      0      0      0   100%
+src/ops/layernorm.py      36     11      2      0    71%   27-37
+src/ops/mha.py            95     45      4      0    51%   52-72, 87-121
+------------------------------------------------------------------
+TOTAL                    131     56      6      0    56%
+Coverage XML written to file coverage.xml
+
+=========================== short test summary info ============================
+FAILED tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] - ...
+========================= 1 failed, 33 passed in 5.76s =========================
+exit_code = 1

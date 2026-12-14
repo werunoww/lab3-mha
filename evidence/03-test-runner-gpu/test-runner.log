@@ -1,0 +1,73 @@
+[0m
+> test-runner · mimo-v2.6-flash-free
+[0m
+[0m$ [0mpython tools/runner.py
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] FAILED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_batch1_config_a_length PASSED
+tests/test_mha.py::test_mha_triton_seq65_batch8 PASSED
+
+=================================== FAILURES ===================================
+_______________ test_mha_triton_matches_pytorch[A_B8_S128-large] _______________
+
+shape = ('A_B8_S128', 8, 128), kind = 'large', device = 'cuda'
+tolerance = {'atol': 0.001, 'rtol': 0.01}
+
+    @pytest.mark.parametrize("kind", KINDS)
+    @pytest.mark.parametrize("shape", TRITON_SHAPES, ids=[s[0] for s in TRITON_SHAPES])
+    def test_mha_triton_matches_pytorch(shape, kind, device, tolerance):
+        """Triton против PyTorch и torch.nn на одинаковых весах."""
+        _, batch, seq = shape
+        x = make_input(batch, seq, kind, device)
+        p = make_weights(device)
+        expected_torch = mha_torch(x, p, H)
+        expected_nn = nn_forward(make_nn_reference(p, device), x)
+        actual = mha_triton(x, p, H)
+>       torch.testing.assert_close(actual, expected_torch,
+                                   rtol=tolerance["rtol"], atol=tolerance["atol"])
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 5 / 524288 (0.0%)
+E       Greatest absolute difference: 0.0025000954046845436 at index (1, 84, 145) (up to 0.001 allowed)
+E       Greatest relative difference: 1.4439311027526855 at index (5, 33, 102) (up to 0.01 allowed)
+
+tests/test_mha.py:80: AssertionError
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+src/__init__.py            0      0      0      0   100%
+src/ops/__init__.py        0      0      0      0   100%
+src/ops/layernorm.py      36     11      2      0    71%   27-37
+src/ops/mha.py            95     45      4      0    51%   52-72, 87-121
+------------------------------------------------------------------
+TOTAL                    131     56      6      0    56%
+Coverage XML written to file coverage.xml
+
+=========================== short test summary info ============================
+FAILED tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] - ...
+========================= 1 failed, 33 passed in 5.76s =========================
+exit_code = 1
+[0m
+[0m✱ [0mGlob "contracts/run.json"
+[0m→ [0mRead contracts/run.json
+{
+  "status": "ERROR",
+  "exit_code": 1,
+  "commands": [
+    {
+      "command": "python -m pip install -r requirements.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest tests -vs --cov=src --cov-branch --cov-report=xml --cov-report=term-missing",
+      "exit_code": 1
+    }
+  ],
+  "log": "logs/last_run.log",
+  "xml": null
+}

@@ -1,0 +1,16 @@
+{
+  "status": "ERROR",
+  "exit_code": 1,
+  "commands": [
+    {
+      "command": "python -m pip install -r requirements.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest tests -vs --cov=src --cov-branch --cov-report=xml --cov-report=term-missing",
+      "exit_code": 1
+    }
+  ],
+  "log": "logs/last_run.log",
+  "xml": null
+}
