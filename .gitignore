@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.coverage*
+.venv*/
+node_modules/
+.opencode/*.lock*
+.opencode/package.json
+.opencode/.gitignore
+logs/
+coverage.xml
+pipeline_result.json
+contracts/*.json
+tests/manifest.json
+*.zip
+.omo/run-continuation/
+.omo/*.bak.*
