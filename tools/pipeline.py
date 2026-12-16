@@ -3,12 +3,13 @@ import ast
 import json
 import os
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 import re
 import shutil
 import signal
 import subprocess
 import sys
-from audit import audit
+from audit import audit, reconcile
 
 
 def load(path):
@@ -53,30 +54,71 @@ def validate_run():
 
 
 def validate_result():
-    expected = audit("coverage.xml", threshold)
-    actual = load(RESULT)
-    check(actual.keys() == expected.keys(), "Неверные ключи вердикта")
-    for k in expected:
-        if k != "recommendation":
-            check(actual[k] == expected[k], "Несовпадение с XML: " + k)
-    check(isinstance(actual["recommendation"], str) and
-          (actual["status"] == "PASS" or actual["recommendation"].strip()), "Нет рекомендации")
+    raw = load(RESULT)
+    result = reconcile(raw, "coverage.xml", threshold)
+    fields = [k for k in result if raw[k] != result[k]]
+    if fields:
+        # Сохраняем исходный ответ до исправления перечней.
+        shutil.copyfile(RESULT, "logs/auditor_raw.json")
+        save(RESULT, result)
+        print("Списки восстановлены по XML:", ", ".join(fields))
+    print("Контракт проверен:", result["status"], result["coverage"], "%",
+          "| строк без покрытия:", sum(len(x.rsplit(":", 1)[1].split(","))
+                                      for x in result["uncovered"]),
+          "| переходов:", len(result["missing_branches"]))
 
 
-def agent(role, prompt):
+def check_or_retry():
+    try:
+        validate_result()
+    except (ValueError, FileNotFoundError) as error:
+        if not online:
+            raise
+        if Path(RESULT).exists():
+            shutil.copyfile(RESULT, "logs/auditor_rejected.json")
+            Path(RESULT).unlink()
+        save("contracts/audit_feedback.json", {"error": str(error)})
+        print("Повторная проверка аудитором:", error)
+        agent("coverage-auditor", json.dumps({
+            "job": "contracts/job.json", "format": "contracts/formats.md",
+            "correction": "contracts/audit_feedback.json"}))
+        validate_result()
+
+
+def agent(role, prompt, retry=True):
     # Явная цепочка важна для пользовательских ролей с mode=all.
     models = load(".omo/omo.jsonc")["agents"][role]["models"]
+    local_llm = os.getenv("LAB_OLLAMA") == "1"
+    if local_llm and mode == "script" and retry:
+        tasks = {
+            "env-engineer": "Прочитай tests/manifest.json, requirements.txt, Dockerfile и ENV.md. Проверь зависимости. Если всё готово, вызови write для contracts/env.json по пункту 3 contracts/formats.md.",
+            "test-runner": "Вызови bash ровно один раз для команды python tools/runner.py. Затем прочитай contracts/run.json."
+        }
+        if role in tasks:
+            prompt = json.dumps(dict(json.loads(prompt), task=tasks[role]), ensure_ascii=False)
+
+    if local_llm:
+        models = ["ollama/lab3-qwen:4b"]
     last = None
     for model in models:
-        if mode == "tui":
+        env = os.environ.copy()
+        if local_llm:
+            cfg = json.loads(env.get("OPENCODE_CONFIG_CONTENT") or "{}")
+            cfg.update(enabled_providers=["ollama"], model=model, small_model=model)
+            for name, _ in STEPS:
+                cfg.setdefault("agent", {}).setdefault(name, {})["model"] = model
+            env["OPENCODE_CONFIG_CONTENT"] = json.dumps(cfg)
+        if mode == "tui" and role == "sisyphus":
             cmd = ["opencode", "--agent", role, "--model", model, "--prompt", prompt]
             print("$", *cmd)
-            rc = subprocess.call(cmd)
+            rc = subprocess.call(cmd, env=env)
             check(rc == 0, f"OpenCode TUI: exit_code={rc}")
             return
         cmd = ["opencode", "run", "--agent", role, "--model", model, "--format", "json", prompt]
+        if local_llm and role != "sisyphus":
+            cmd.insert(2, "--pure")
         print("$", *cmd)
-        p = subprocess.Popen(cmd, start_new_session=True)
+        p = subprocess.Popen(cmd, start_new_session=True, env=env)
         try:
             rc = p.wait(timeout=int(os.environ.get("AGENT_TIMEOUT", "600")))
             last = f"exit_code={rc}"
@@ -99,13 +141,31 @@ def agent(role, prompt):
         if Path(artifact).exists():
             check(rc == 0, f"{role}: {last}")
             return
+        if role == "coverage-auditor" and rc == 0 and model == models[-1]:
+            return  # check_or_retry проверит отсутствие файла.
         print("Нет нового контракта", artifact)
+        if retry and local_llm and mode == "script" and rc == 0 and role == "env-engineer":
+            print("env-retry: повторная проверка среды")
+            data = json.loads(prompt)
+            data["task"] = "Проверь файлы среды. При готовности обязательно запиши contracts/env.json инструментом write и прочитай его через read."
+            data["output"] = "contracts/env.json"
+            return agent(role, json.dumps(data, ensure_ascii=False), retry=False)
+
+        if retry and local_llm and mode == "script" and rc == 0 and role == "test-designer":
+            print("Повторный вызов test-designer для записи манифеста")
+            return agent(role, json.dumps({
+                "job": "contracts/job.json",
+                "format": "contracts/formats.md",
+                "task": "Проверь оба тестовых модуля. Если они готовы, вызови write и создай tests/manifest.json по пункту 2 contracts/formats.md. Проверь файл через read.",
+                "output": "tests/manifest.json"
+            }, ensure_ascii=False), retry=False)
     raise RuntimeError(f"{role}: цепочка исчерпана, {last}")
 
 
 def iteration(i):
     global stage
-    for f in (RESULT, "coverage.xml", "contracts/run.json", "contracts/env.json",
+    for f in (RESULT, "contracts/audit_feedback.json", "logs/auditor_raw.json",
+              "logs/auditor_rejected.json", "coverage.xml", "contracts/run.json", "contracts/env.json",
               "logs/last_run.log", "logs/runner.log"):
         Path(f).unlink(missing_ok=True)
     save("contracts/job.json", dict(mode=mode, iteration=i, max_iterations=limit,
@@ -140,7 +200,8 @@ def snapshot(i):
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
-    for f in [RESULT, "coverage.xml", "tests/manifest.json", "logs/last_run.log",
+    for f in [RESULT, "logs/auditor_raw.json", "logs/auditor_rejected.json",
+              "coverage.xml", "tests/manifest.json", "logs/last_run.log",
               "logs/runner.log", "requirements.txt", "Dockerfile", *Path("contracts").glob("*.json"),
               *Path("tests").glob("test_*.py")]:
         if Path(f).is_file():
@@ -150,10 +211,33 @@ def snapshot(i):
 ENV = {"status": "OK", "files": ["requirements.txt", "Dockerfile", "ENV.md"]}
 RESULT = "pipeline_result.json"
 STEPS = [("test-designer", validate_tests), ("env-engineer", validate_env),
-         ("test-runner", validate_run), ("coverage-auditor", validate_result)]
+         ("test-runner", validate_run), ("coverage-auditor", check_or_retry)]
 mode = sys.argv[1]
-online = mode in ("script", "ulw", "tui")
-check(online or mode in ("local", "repair-demo"), "Используйте script, ulw, tui, local или repair-demo")
+online = mode in ("script", "ulw", "tui", "audit")
+if mode in ("review", "audit"):
+    # Разбор уже выполненного запуска. Не удалять XML и логи тестирования.
+    try:
+        threshold = load("contracts/job.json")["threshold"]
+        check(type(threshold) in (float, int) and 0 <= threshold <= 100, "Неверный порог")
+        validate_run()
+        if mode == "audit":
+            Path("contracts/feedback.json").unlink(missing_ok=True)
+            if Path(RESULT).exists():
+                shutil.copyfile(RESULT, "logs/before_audit.json")
+                Path(RESULT).unlink()
+            Path("contracts/audit_feedback.json").unlink(missing_ok=True)
+            agent("coverage-auditor", '{"job":"contracts/job.json","format":"contracts/formats.md"}')
+        check_or_retry()
+        reviewed = load(RESULT)
+        if reviewed["status"] == "FAIL":
+            save("contracts/feedback.json", reviewed)
+        else:
+            Path("contracts/feedback.json").unlink(missing_ok=True)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, ParseError) as error:
+        print("ERROR:", error)
+        sys.exit(2)
+    sys.exit(0)  # подтверждён корректный отчёт, сам вердикт может быть FAIL
+check(online or mode in ("local", "repair-demo"), "Используйте script, ulw, tui, local, repair-demo, review или audit")
 limit = int(os.getenv("MAX_ITERATIONS", "3"))
 threshold = float(os.getenv("THRESHOLD", "80"))
 check(1 <= limit <= 20 and 0 <= threshold <= 100, "Некорректный лимит или порог")

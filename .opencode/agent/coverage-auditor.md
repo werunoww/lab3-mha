@@ -17,10 +17,14 @@ permission:
     pipeline_result.json: allow
 ---
 
-Вход: contracts/job.json, contracts/run.json, logs/last_run.log и coverage.xml.
-Только при exit_code=0 прочитай корневой line-rate, умножь на 100 и сравни с threshold
-из job.json без округления. Для каждого class собери номера line с hits=0, а также
-missing-branches. Не включай полностью покрытые файлы в списки. При FAIL предложи
-конкретные входы для непокрытых мест. Запиши pipeline_result.json строго по
-contracts/formats.md. Ответ: только тот же JSON.
-Обмен только через файлы по contracts/formats.md. Комментарии вне JSON запрещены.
+Прочитай contracts/formats.md, contracts/job.json, contracts/run.json и logs/last_run.log.
+При наличии поля correction во входном JSON прочитай указанный файл и исправь ошибку.
+Только при exit_code=0 прочитай coverage.xml. Умножь корневой line-rate на 100 без
+округления, сравни с threshold из job.json. При равенстве порогу ставь PASS.
+Проанализируй строки с hits=0, в том числе начала ветвлений. Каждый переход
+missing-branches запиши отдельной строкой. Диспетчер сверит оба списка с XML.
+При FAIL проверь сигнатуры в src/ops/*.py. Предлагай только существующие параметры.
+Если пропущены тела @triton.jit, предложи отдельный запуск с TRITON_INTERPRET=1.
+Отличай покрытие интерпретатора от результатов GPU. При PASS рекомендация пустая.
+Обязательно вызови write для pipeline_result.json в корне проекта. Запиши все
+шесть полей из contracts/formats.md. Заверши только после записи. Верни тот же JSON.

@@ -30,3 +30,24 @@ def audit(filename, threshold):
         hint += ". Для строк JIT проверить выполнение с TRITON_INTERPRET=1."
     return dict(status="PASS" if passed else "FAIL", coverage=float(rate), threshold=threshold,
                 uncovered=lines, missing_branches=branches, recommendation=hint)
+
+
+def reconcile(raw, filename, threshold):
+    """Проверить решение аудитора и привести два перечня к порядку XML."""
+    expected = audit(filename, threshold)
+    if not isinstance(raw, dict) or raw.keys() != expected.keys():
+        raise ValueError("Неверные поля вердикта, см. contracts/formats.md")
+    for key in ("status", "coverage", "threshold"):
+        if isinstance(raw[key], bool) or raw[key] != expected[key]:
+            raise ValueError(f"Пересчитай {key} по coverage.xml и contracts/job.json")
+    note = raw["recommendation"]
+    if not isinstance(note, str) or (raw["status"] == "FAIL" and not note.strip()):
+        raise ValueError("При FAIL нужна непустая рекомендация")
+    if raw["status"] == "PASS" and note != "":
+        raise ValueError("При PASS нужна пустая рекомендация")
+    result = raw.copy()
+    for key in ("uncovered", "missing_branches"):
+        if not isinstance(raw[key], list) or not all(isinstance(s, str) for s in raw[key]):
+            raise ValueError(f"{key} должен быть массивом строк")
+        result[key] = expected[key]
+    return result

@@ -6,6 +6,19 @@
   "model": "opencode/big-pickle",
   "small_model": "opencode/mimo-v2.6-flash-free",
   "share": "disabled",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {"baseURL": "http://127.0.0.1:11434/v1"},
+      "models": {
+        "lab3-qwen:4b": {
+          "name": "Qwen 3.5 4B",
+          "tool_call": true,
+          "limit": {"context": 65536, "output": 8192}
+        }
+      }
+    }
+  },
   "permission": {
     "bash": "deny",
     "external_directory": "deny",
