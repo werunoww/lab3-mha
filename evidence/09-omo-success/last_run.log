@@ -1,0 +1,50 @@
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-large] PASSED
+tests/test_layernorm.py::test_layernorm_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_layernorm.py::test_layernorm_triton_noncontiguous_input PASSED
+tests/test_layernorm.py::test_layernorm_triton_rejects_bad_shape PASSED
+tests/test_layernorm.py::test_layernorm_triton_batch1_config_a PASSED
+tests/test_layernorm.py::test_layernorm_triton_seq65 PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S128-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B8_S65-random] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_torch_matches_nn[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[A_B8_S128-random] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-zeros] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-large] PASSED
+tests/test_mha.py::test_mha_triton_matches_pytorch[B1_S65-random] PASSED
+tests/test_mha.py::test_mha_triton_batch1_config_a_length PASSED
+tests/test_mha.py::test_mha_triton_seq65_batch8 PASSED
+
+=============================== warnings summary ===============================
+tests/test_mha.py: 3648 warnings
+  .venv/lib/python3.12/site-packages/triton/runtime/interpreter.py:699: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+    tensor.__index__ = lambda self: int(self.handle.data)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+src/__init__.py            0      0      0      0   100%
+src/ops/__init__.py        0      0      0      0   100%
+src/ops/layernorm.py      36      0      2      0   100%
+src/ops/mha.py            99      0      6      0   100%
+------------------------------------------------------------------
+TOTAL                    135      0      8      0   100%
+Coverage XML written to file coverage.xml
+
+================= 36 passed, 3648 warnings in 71.32s (0:01:11) =================
+exit_code = 0

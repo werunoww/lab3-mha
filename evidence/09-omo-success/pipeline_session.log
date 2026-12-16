@@ -1,0 +1,51 @@
+# Выдержки из терминала и сообщений OpenCode. Пропуски между фрагментами.
+# Запуск из корня проекта
+LAB_OLLAMA=1 \
+LAB_PREINSTALLED=1 \
+TRITON_INTERPRET=1 \
+MAX_ITERATIONS=3 \
+THRESHOLD=80 \
+bash pipeline.sh tui
+mode=tui, iteration=1/3, threshold=80.0
+$ opencode --agent sisyphus --model ollama/lab3-qwen:4b --prompt ulw {"workflow":"contracts/orchestration.md","job":"contracts/job.json"}
+
+# Фрагменты TUI. Между вызовами оператор уточнял задания.
+→Read contracts/orchestration.md
+→Read tests/manifest.json
+✓Test-Designer Task — Generate LayerNorm and MHA tests
+↳ 7 toolcalls · 12.8s
+✓Env-Engineer Task — Read environment configuration
+↳ 6 toolcalls · 17.4s
+
+# Повторное поручение env-engineer
+# Wrote contracts/env.json
+
+# Запуск тестов и аудит
+✓Test-Runner Task — Execute python tools/runner.py once and verify contracts/run.json
+↳ 6 toolcalls · 1m 42s
+✓Coverage-Auditor Task — Read pipeline_result.json and return it as final output
+↳ 4 toolcalls · 14.8s
+
+# Проверка во втором терминале
+$ cat pipeline_result.json
+cat: pipeline_result.json: No such file or directory
+
+# После /exit. Проверка файлов и автоматический повторный вызов аудитора
+== test-designer ==
+== env-engineer ==
+== test-runner ==
+== coverage-auditor ==
+Повторная проверка аудитором: [Errno 2] No such file or directory: 'pipeline_result.json'
+$ opencode run --pure --agent coverage-auditor --model ollama/lab3-qwen:4b --format json {"job": "contracts/job.json", "format": "contracts/formats.md", "correction": "contracts/audit_feedback.json"}
+# Из событий OpenCode выбраны время, инструмент, относительный путь и статус.
+{"timestamp": 1797451325547, "tool": "read", "path": "contracts/job.json", "status": "completed"}
+{"timestamp": 1797451326885, "tool": "read", "path": "contracts/formats.md", "status": "completed"}
+{"timestamp": 1797451327332, "tool": "read", "path": "contracts/audit_feedback.json", "status": "completed"}
+{"timestamp": 1797451328852, "tool": "glob", "path": "**/coverage.xml", "status": "completed"}
+{"timestamp": 1797451329328, "tool": "read", "path": "logs/last_run.log", "status": "completed"}
+{"timestamp": 1797451331012, "tool": "read", "path": "coverage.xml", "status": "completed"}
+{"timestamp": 1797451334537, "tool": "write", "path": "pipeline_result.json", "status": "completed"}
+{"timestamp": 1797451336155, "tool": "write", "path": "pipeline_result.json", "status": "completed"}
+coverage-auditor ollama/lab3-qwen:4b exit_code=0
+Контракт проверен: PASS 100.0 % | строк без покрытия: 0 | переходов: 0
+{"status": "PASS", "coverage": 100.0, "threshold": 80.0, "uncovered": [], "missing_branches": [], "recommendation": ""}
