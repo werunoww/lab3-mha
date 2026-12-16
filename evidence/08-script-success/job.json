@@ -1,0 +1,17 @@
+{
+  "mode": "script",
+  "iteration": 1,
+  "max_iterations": 3,
+  "threshold": 80.0,
+  "mha": {
+    "config": "A",
+    "batch": 8,
+    "seq_len": 128,
+    "heads": 8,
+    "head_dim": 64
+  },
+  "operators": [
+    "layernorm",
+    "mha"
+  ]
+}

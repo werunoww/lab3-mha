@@ -1,0 +1,1 @@
+{"operators":["layernorm","mha"],"files":["tests/test_layernorm.py","tests/test_mha.py"],"imports":["pytest","torch","triton"]}
