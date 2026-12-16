@@ -85,19 +85,21 @@ def test_mha_triton_matches_pytorch(shape, kind, device, tolerance):
 
 def test_mha_triton_batch1_config_a_length(device, tolerance):
     """B=1 при длине последовательности конфигурации A."""
-    x = make_input(1, 128, "random", device)
-    p = make_weights(device)
-    actual = mha_triton(x, p, H)
-    expected = mha_torch(x, p, H)
-    torch.testing.assert_close(actual, expected,
-                               rtol=tolerance["rtol"], atol=tolerance["atol"])
+    for kind in KINDS:
+        x = make_input(1, 128, kind, device)
+        p = make_weights(device)
+        actual = mha_triton(x, p, H)
+        expected = mha_torch(x, p, H)
+        torch.testing.assert_close(actual, expected,
+                                   rtol=tolerance["rtol"], atol=tolerance["atol"])
 
 
 def test_mha_triton_seq65_batch8(device, tolerance):
     """S=65 при B>1: хвост блока под маской."""
-    x = make_input(8, 65, "random", device)
-    p = make_weights(device)
-    actual = mha_triton(x, p, H)
-    expected = mha_torch(x, p, H)
-    torch.testing.assert_close(actual, expected,
-                               rtol=tolerance["rtol"], atol=tolerance["atol"])
+    for kind in KINDS:
+        x = make_input(8, 65, kind, device)
+        p = make_weights(device)
+        actual = mha_triton(x, p, H)
+        expected = mha_torch(x, p, H)
+        torch.testing.assert_close(actual, expected,
+                                   rtol=tolerance["rtol"], atol=tolerance["atol"])

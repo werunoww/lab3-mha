@@ -35,7 +35,11 @@ def mha_torch(x, p: MHAParams, num_heads):
     scores = (q @ k.transpose(-2, -1)) / math.sqrt(D)                 # [B, H, S, S]
     attn = torch.softmax(scores, dim=-1)
     o = (attn @ v).transpose(1, 2).reshape(B, S, E)                   # concat голов
-    return torch.nn.functional.linear(o, p.wo, p.bo)
+    # В интерпретаторе считаем выходную проекцию точнее.
+    dtype = torch.float64 if INTERPRET else o.dtype
+    return torch.nn.functional.linear(
+        o.to(dtype), p.wo.to(dtype), p.bo.to(dtype)
+    ).to(o.dtype)
 
 
 # ---------------------------------------------------------------------------
@@ -62,7 +66,10 @@ def linear_kernel(
     for k0 in range(0, K, BLOCK_K):
         a = tl.load(a_ptrs, mask=(offs_m[:, None] < M) & (offs_k[None, :] + k0 < K), other=0.0)
         w = tl.load(w_ptrs, mask=(offs_k[:, None] + k0 < K) & (offs_n[None, :] < N), other=0.0)
-        acc += tl.dot(a, w, input_precision="ieee").to(tl.float64)  # FP32 dot, FP64 sum
+        if a.dtype == tl.float64:
+            acc += tl.sum(a[:, :, None] * w[None, :, :], axis=1)
+        else:
+            acc += tl.dot(a, w, input_precision="ieee").to(tl.float64)
         a_ptrs += BLOCK_K * stride_ak
         w_ptrs += BLOCK_K * stride_wk
 
@@ -162,4 +169,5 @@ def mha_triton(x, p: MHAParams, num_heads):
     k = triton_linear(x2d, p.wk, p.bk).view(B, S, num_heads, D)
     v = triton_linear(x2d, p.wv, p.bv).view(B, S, num_heads, D)
     o = triton_attention(q, k, v)                                   # [B, S, H, D]
-    return triton_linear(o.view(B * S, E), p.wo, p.bo).view(B, S, E)
+    dtype = torch.float64 if INTERPRET else torch.float32
+    return triton_linear(o.view(B * S, E).to(dtype), p.wo.to(dtype), p.bo).view(B, S, E)
